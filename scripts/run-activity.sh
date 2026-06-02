@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/.." && pwd)"
+
+usage() {
+  echo "Uso: $(basename "$0") <activity-name>" >&2
+  exit 1
+}
+
+activity_name="${1:-}"
+[[ -n "$activity_name" ]] || usage
+
+activity_dir="$repo_root/activities/$activity_name"
+submission_sql="$activity_dir/submission.sql"
+public_tests_dir="$activity_dir/tests/public"
+private_tests_dir="$activity_dir/tests/private"
+actual_dir="$activity_dir/actual"
+actual_csv="$actual_dir/output.csv"
+public_expected_csv="$public_tests_dir/expected.csv"
+private_expected_csv="$private_tests_dir/expected.csv"
+input_sql="$public_tests_dir/input.sql"
+test_scope="${ACTIVITY_TEST_SCOPE:-public}"
+database_url="${DATABASE_URL:-postgresql://developer:developer@postgres:5432/advanced_databases}"
+
+if [[ ! -d "$activity_dir" ]]; then
+  echo "ERROR: no existe la actividad '$activity_name'." >&2
+  exit 1
+fi
+
+if [[ ! -f "$submission_sql" ]]; then
+  echo "ERROR: falta '$submission_sql'." >&2
+  exit 1
+fi
+
+if [[ ! -s "$submission_sql" ]]; then
+  echo "ERROR: '$submission_sql' esta vacio." >&2
+  exit 1
+fi
+
+if [[ "$test_scope" != "public" && "$test_scope" != "private" ]]; then
+  echo "ERROR: ACTIVITY_TEST_SCOPE debe ser 'public' o 'private'." >&2
+  exit 1
+fi
+
+mkdir -p "$actual_dir"
+
+psql_cmd=(psql -v ON_ERROR_STOP=1 -X -q)
+psql_cmd+=("$database_url")
+
+if ! "${psql_cmd[@]}" -c "SELECT 1;" >/dev/null 2>&1; then
+  echo "ERROR: no se pudo conectar a la base de datos con la configuracion actual." >&2
+  exit 1
+fi
+
+if [[ -f "$input_sql" && -s "$input_sql" ]]; then
+  if ! "${psql_cmd[@]}" -f "$input_sql" >/dev/null; then
+    echo "ERROR: fallo la preparacion publica en '$input_sql'." >&2
+    exit 1
+  fi
+fi
+
+# TODO: agregar setup especifico de cada sesion cuando haga falta.
+if ! "${psql_cmd[@]}" --csv -f "$submission_sql" > "$actual_csv"; then
+  echo "ERROR: el SQL de '$activity_name' fallo dentro de psql." >&2
+  exit 1
+fi
+
+if [[ "$test_scope" == "private" ]]; then
+  if [[ ! -f "$private_expected_csv" ]]; then
+    echo "ERROR: se pidio validacion privada, pero no existe '$private_expected_csv'." >&2
+    exit 1
+  fi
+
+  if ! diff -u "$private_expected_csv" "$actual_csv"; then
+    echo "ERROR: la salida no coincide con el expected privado." >&2
+    exit 1
+  fi
+elif [[ -f "$public_expected_csv" ]]; then
+  if ! diff -u "$public_expected_csv" "$actual_csv"; then
+    echo "ERROR: la salida no coincide con el expected publico." >&2
+    exit 1
+  fi
+else
+  python3 - "$actual_csv" <<'PY'
+import csv
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+if not path.exists() or path.stat().st_size == 0:
+    raise SystemExit("ERROR: no se genero salida CSV.")
+
+with path.open(newline="", encoding="utf-8") as fh:
+    try:
+        rows = list(csv.reader(fh))
+    except csv.Error as exc:
+        raise SystemExit(f"ERROR: la salida no tiene formato CSV valido: {exc}")
+
+if not rows:
+    raise SystemExit("ERROR: la salida CSV esta vacia.")
+PY
+fi
+
+echo "OK: $activity_name -> $actual_csv"

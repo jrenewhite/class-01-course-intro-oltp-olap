@@ -1,0 +1,10 @@
+{
+  "name": "advanced-db-session",
+  "dockerComposeFile": "../demo/docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace/session",
+  "runServices": ["postgres", "workspace"],
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "remoteUser": "developer"
+}

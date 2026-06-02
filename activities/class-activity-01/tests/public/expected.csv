@@ -1,0 +1,3 @@
+order_id,customer_name,order_status,payment_status,shipment_status,order_total
+1001,Ana Martinez,pending,pending,pending,1500.00
+

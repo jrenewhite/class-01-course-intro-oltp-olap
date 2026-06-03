@@ -63,6 +63,68 @@ La configuracion usa PostgreSQL con:
 
 Con `make psql` entras al contenedor y abres la base lista para la sesion.
 
+## Como correr `make`
+
+Los comandos `make` se ejecutan desde la raiz del repo, por ejemplo:
+
+```bash
+cd /workspace/session
+make up
+```
+
+Si ya abriste el devcontainer en VS Code, normalmente ya estas en la raiz del repo y puedes correrlos directo en la terminal integrada.
+
+### Comandos principales
+
+- `make up`: levanta los contenedores del entorno
+- `make reset`: reinicia el entorno y recarga la base desde cero
+- `make seed`: vuelve a cargar la semilla del dataset
+- `make psql`: abre una sesion interactiva en PostgreSQL
+- `make test`: corre la validacion completa de las actividades
+
+### Flujo tipico
+
+```bash
+make up
+make seed
+make psql
+```
+
+Si ya estabas trabajando y quieres limpiar el entorno antes de volver a probar:
+
+```bash
+make reset
+make seed
+```
+
+## Desde el devcontainer
+
+Este repo incluye configuracion para abrirse como devcontainer desde VS Code.
+
+### Paso recomendado
+
+1. Abre el repositorio en VS Code.
+2. Usa `Dev Containers: Reopen in Container`.
+3. Espera a que el servicio `workspace` levante junto con `postgres`.
+4. Ya dentro del contenedor, corre los comandos habituales:
+
+```bash
+make reset
+make seed
+make psql
+```
+
+### Como saber que estas dentro
+
+- El prompt corre dentro del entorno del curso.
+- `make psql` te conecta a la base `advanced_databases`.
+- `./scripts/run-activity.sh <activity-name>` valida desde el mismo stack.
+
+### Si prefieres terminal
+
+Una vez abierto el devcontainer, todo el flujo del repo funciona desde ahi mismo.
+No necesitas abrir otra terminal externa para trabajar las actividades.
+
 ## Que editar
 
 - `activities/*/submission.sql`

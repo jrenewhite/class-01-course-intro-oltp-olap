@@ -1,9 +1,10 @@
 # TL;DR
 
-1. Levanta el entorno:
+1. Levanta o recarga el entorno:
 
 ```bash
 make up
+make reset
 ```
 
 2. Carga la semilla de la sesion:
@@ -12,7 +13,7 @@ make up
 make seed
 ```
 
-3. Entra a PostgreSQL:
+3. Entra a PostgreSQL si quieres explorar:
 
 ```bash
 make psql
@@ -28,10 +29,19 @@ make psql
 - `activities/class-activity-02/README.md`
 - `activities/home-activity/README.md`
 
-6. Valida todo:
+6. Valida una actividad:
+
+```bash
+./scripts/run-activity.sh class-activity-01
+./scripts/run-activity.sh class-activity-02
+./scripts/run-activity.sh home-activity
+```
+
+7. Valida todo:
 
 ```bash
 make test
+./scripts/run-all.sh
 ```
 
 ## Que editar
@@ -49,4 +59,4 @@ make test
 - Las pruebas publicas no garantizan la evaluacion completa.
 - No uses otro stack para cada actividad.
 - No publiques notas privadas del instructor ni expected privado.
-
+- Si el script no corre dentro del Docker, la parte de resultados vale `0/4`.

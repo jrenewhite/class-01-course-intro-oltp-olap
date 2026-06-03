@@ -2,13 +2,15 @@
 
 ## Resultado
 
-TODO
+Explica en una frase como la salida resume el ingreso por categoria.
 
 ## Evidencia
 
-- TODO
+- Que cambiaste respecto a la actividad 01
+- Que categoria aparecio primero y por que
+- Que monto o conteo te ayudo a comparar grupos
 
 ## Observaciones
 
-- TODO
-
+- Que tradeoff observaste
+- Por que la salida ya no es operativa

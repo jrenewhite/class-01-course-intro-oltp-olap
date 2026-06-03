@@ -1,3 +1,2 @@
--- No setup adicional.
--- Usa el mismo dataset de la sesion.
-
+-- No se necesita preparacion adicional.
+-- La consulta trabaja sobre la semilla cargada por la sesion.

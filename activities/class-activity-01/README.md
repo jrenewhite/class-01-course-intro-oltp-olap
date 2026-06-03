@@ -1,12 +1,16 @@
 # Class Activity 01 - Operacion puntual
 
+## Titulo
+
+Operacion puntual
+
 ## Objetivo
 
-Reconocer una pregunta operativa y leer una salida pequena de estado actual.
+Entender una consulta operativa: una pregunta concreta, pocas filas y estado actual.
 
 ## Pregunta guia
 
-Que me dice el estado puntual de una orden?
+¿Cual es el estado actual del pedido 1001?
 
 ## Escenario
 
@@ -23,7 +27,7 @@ Consulta la orden `1001` y observa su estado actual sin convertir la salida en u
 
 ## Que debe producir
 
-- una sola fila o unas pocas filas
+- una sola fila
 - lectura puntual
 - informacion de orden, cliente, pago y envio
 
@@ -50,14 +54,14 @@ El archivo `tests/public/expected.csv` define la salida esperada para revisar qu
 ## Flujo recomendado
 
 1. Revisa `../../demo/walkthrough.md`.
-2. Escribe tu solucion en `submission.sql`.
-3. Ejecuta `../../scripts/run-activity.sh class-activity-01`.
-4. Revisa `actual/output.csv`.
-5. Resume tu resultado en `REPORT.md`.
+2. Revisa `tests/public/input.sql`.
+3. Escribe tu solucion en `submission.sql`.
+4. Ejecuta `../../scripts/run-activity.sh class-activity-01`.
+5. Revisa `actual/output.csv`.
+6. Resume tu resultado en `REPORT.md`.
 
 ## Criterio de aceptacion
 
 - la salida debe ser pequena y verificable
 - la consulta debe devolver el estado puntual de una orden
 - el resultado debe coincidir con el expected publico
-

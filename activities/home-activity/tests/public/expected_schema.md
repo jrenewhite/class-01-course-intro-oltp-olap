@@ -3,9 +3,8 @@
 La salida publica debe ser un CSV basico con estas columnas:
 
 - `customer_segment`
-- `orders_count`
-- `gross_revenue`
-- `avg_order_total`
+- `confirmed_orders`
+- `confirmed_revenue`
 
 ## Reglas
 
@@ -14,8 +13,7 @@ La salida publica debe ser un CSV basico con estas columnas:
 - El resultado debe ser una extension autonoma, no una copia literal de la demo.
 - La comparacion privada posterior puede usar expected adicional del instructor.
 
-## Orden sugerido
+## Orden esperado
 
-- `gross_revenue` descendente
+- `confirmed_revenue` descendente
 - desempate alfabetico por `customer_segment`
-

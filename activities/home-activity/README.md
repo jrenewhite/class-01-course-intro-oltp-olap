@@ -1,12 +1,16 @@
-# Home Activity - Primera extension autonoma
+# Home Activity - Ingreso confirmado por segmento
+
+## Titulo
+
+Ingreso confirmado por segmento
 
 ## Objetivo
 
-Extender por cuenta propia lo trabajado en demo y actividades guiadas.
+Extender el patron analitico de clase a una pregunta nueva.
 
 ## Pregunta guia
 
-Como extiendes el mismo dataset para producir una vista analitica propia sin cambiar de stack?
+¿Que segmentos de clientes generan mayor ingreso confirmado?
 
 ## Escenario
 
@@ -28,12 +32,11 @@ Resume la informacion por segmento de cliente y deja claro el criterio que elegi
 
 ## Forma esperada de la salida
 
-Se espera una tabla con columnas como:
+Se espera una tabla con columnas:
 
 - `customer_segment`
-- `orders_count`
-- `gross_revenue`
-- `avg_order_total`
+- `confirmed_orders`
+- `confirmed_revenue`
 
 ## Validacion publica
 
@@ -46,10 +49,11 @@ No se publica ese expected privado en el repo student-facing.
 
 ## Que debe explicar `REPORT.md`
 
-- que extension realizaste
-- que decision tomaste
+- que pregunta resolviste
+- por que es analitica
+- que decision podria tomar el negocio con esa salida
 - que tradeoff observaste
-- que aprendiste del resultado
+- que validarias antes de confiar en el resultado
 
 ## Como prepara la practica evaluada de la semana 2
 
@@ -70,4 +74,3 @@ No se publica ese expected privado en el repo student-facing.
 - la extension debe ser posible sobre el mismo stack
 - la evidencia debe ser revisable
 - debe existir una conclusion corta del alumno
-

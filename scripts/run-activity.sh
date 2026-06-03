@@ -3,6 +3,8 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
+compose_file="$repo_root/demo/docker-compose.yml"
+workspace_repo_root="/workspace/session"
 
 usage() {
   echo "Uso: $(basename "$0") <activity-name>" >&2
@@ -23,6 +25,9 @@ private_expected_csv="$private_tests_dir/expected.csv"
 input_sql="$public_tests_dir/input.sql"
 test_scope="${ACTIVITY_TEST_SCOPE:-public}"
 database_url="${DATABASE_URL:-postgresql://developer:developer@postgres:5432/advanced_databases}"
+psql_cmd=(docker compose -f "$compose_file" exec -T workspace psql -v ON_ERROR_STOP=1 -X -q "$database_url")
+submission_sql_container="$workspace_repo_root/activities/$activity_name/submission.sql"
+input_sql_container="$workspace_repo_root/activities/$activity_name/tests/public/input.sql"
 
 if [[ ! -d "$activity_dir" ]]; then
   echo "ERROR: no existe la actividad '$activity_name'." >&2
@@ -46,23 +51,20 @@ fi
 
 mkdir -p "$actual_dir"
 
-psql_cmd=(psql -v ON_ERROR_STOP=1 -X -q)
-psql_cmd+=("$database_url")
-
 if ! "${psql_cmd[@]}" -c "SELECT 1;" >/dev/null 2>&1; then
   echo "ERROR: no se pudo conectar a la base de datos con la configuracion actual." >&2
   exit 1
 fi
 
 if [[ -f "$input_sql" && -s "$input_sql" ]]; then
-  if ! "${psql_cmd[@]}" -f "$input_sql" >/dev/null; then
+  if ! "${psql_cmd[@]}" -f "$input_sql_container" >/dev/null; then
     echo "ERROR: fallo la preparacion publica en '$input_sql'." >&2
     exit 1
   fi
 fi
 
 # TODO: agregar setup especifico de cada sesion cuando haga falta.
-if ! "${psql_cmd[@]}" --csv -f "$submission_sql" > "$actual_csv"; then
+if ! "${psql_cmd[@]}" --csv -f "$submission_sql_container" > "$actual_csv"; then
   echo "ERROR: el SQL de '$activity_name' fallo dentro de psql." >&2
   exit 1
 fi

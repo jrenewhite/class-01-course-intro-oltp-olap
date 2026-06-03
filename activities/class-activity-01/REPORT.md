@@ -2,13 +2,15 @@
 
 ## Resultado
 
-TODO
+Describe en una frase el estado puntual del pedido 1001.
 
 ## Evidencia
 
-- TODO
+- Que consultaste
+- Que observaste
+- Que columna te ayudo a leer el estado actual
 
 ## Observaciones
 
-- TODO
-
+- Por que esta salida es operativa
+- Que diferencia ves entre estado puntual y analisis global

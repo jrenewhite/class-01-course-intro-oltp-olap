@@ -59,7 +59,7 @@ Ahora cambia la pregunta al nivel agregado.
 
 ```sql
 SELECT
-  pr.category AS product_category,
+  pr.category AS category,
   COUNT(DISTINCT o.order_id) AS orders_count,
   SUM(oi.line_total) AS gross_revenue
 FROM orders o
@@ -96,4 +96,3 @@ Explica que el mismo entorno sigue vivo para las actividades guiadas y la activi
 - no narrar la sintaxis linea por linea
 - insistir en el cambio de pregunta, no en el cambio de herramienta
 - si alguien pregunta por indices o optimizacion, guardar eso para mas adelante
-

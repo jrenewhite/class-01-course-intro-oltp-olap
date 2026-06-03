@@ -2,13 +2,16 @@
 
 ## Resultado
 
-TODO
+Explica en una frase que segmento genero mas ingreso confirmado.
 
 ## Evidencia
 
-- TODO
+- Que pregunta resolviste
+- Que salida observaste
+- Que columna te ayudo a comparar segmentos
 
 ## Observaciones
 
-- TODO
-
+- Que decision podria tomar el negocio con esa salida
+- Que tradeoff observaste
+- Que validarias antes de confiar en el resultado

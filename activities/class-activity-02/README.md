@@ -1,12 +1,16 @@
-# Class Activity 02 - Detalle vs agregacion
+# Class Activity 02 - Lectura analitica por categoria
+
+## Titulo
+
+Lectura analitica por categoria
 
 ## Objetivo
 
-Transformar la misma base en una pregunta analitica y descubrir un tradeoff breve.
+Entender una consulta analitica: agrupacion, suma y comparacion entre grupos.
 
 ## Pregunta guia
 
-Que cambia cuando dejo de mirar una orden y empiezo a mirar el comportamiento de varias?
+¿Cuanto ingreso genero cada categoria de producto en ordenes no canceladas?
 
 ## Escenario
 
@@ -28,7 +32,7 @@ Usa el mismo mini-sistema de ventas y pedidos de la demo y resume la informacion
 
 ## Forma esperada de la salida
 
-- `product_category`
+- `category`
 - `orders_count`
 - `gross_revenue`
 
@@ -45,14 +49,14 @@ El archivo `tests/public/expected.csv` define la salida esperada para revisar qu
 ## Flujo recomendado
 
 1. Confirma que la actividad 01 ya quedó resuelta.
-2. Escribe tu solucion en `submission.sql`.
-3. Ejecuta `../../scripts/run-activity.sh class-activity-02`.
-4. Revisa `actual/output.csv`.
-5. Resume el tradeoff en `REPORT.md`.
+2. Revisa `tests/public/input.sql`.
+3. Escribe tu solucion en `submission.sql`.
+4. Ejecuta `../../scripts/run-activity.sh class-activity-02`.
+5. Revisa `actual/output.csv`.
+6. Resume el tradeoff en `REPORT.md`.
 
 ## Criterio de aceptacion
 
 - la comparacion debe ser clara
 - la salida debe estar agregada
 - el resultado debe coincidir con el expected publico
-

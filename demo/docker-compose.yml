@@ -34,6 +34,17 @@ services:
       - ..:/workspace/session
     working_dir: /workspace/session
 
+  adminer:
+    image: adminer:4
+    container_name: class01-adminer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha-dark
+    ports:
+      - "8080:8080"
+
 volumes:
   class01-postgres-data:
-

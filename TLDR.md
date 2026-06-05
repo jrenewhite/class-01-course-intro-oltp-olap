@@ -1,47 +1,63 @@
 # TL;DR
 
-1. Levanta o recarga el entorno:
+Si ya estas dentro del devcontainer, el stack ya deberia estar arriba.
+
+1. Revisa los datos de conexion:
 
 ```bash
-make up
-make reset
+connection-info
 ```
 
-2. Carga la semilla de la sesion:
-
-```bash
-make seed
-```
-
-3. Entra a PostgreSQL si quieres explorar:
-
-```bash
-make psql
-```
-
-4. Lee la guia de la demo:
+2. Lee la guia de la demo:
 
 - `demo/walkthrough.md`
 
-5. Completa las actividades:
+3. Completa las actividades:
 
 - `activities/class-activity-01/README.md`
 - `activities/class-activity-02/README.md`
 - `activities/home-activity/README.md`
 
-6. Valida una actividad:
+4. Valida una actividad:
 
 ```bash
-./scripts/run-activity.sh class-activity-01
-./scripts/run-activity.sh class-activity-02
-./scripts/run-activity.sh home-activity
+check class-activity-01
+check class-activity-02
+check home-activity
 ```
 
-7. Valida todo:
+5. Valida todo:
 
 ```bash
-make test
-./scripts/run-all.sh
+check all
+```
+
+Si la extension de PostgreSQL falla, abre:
+
+```txt
+http://localhost:8080
+```
+
+Y entra con:
+
+- sistema: `PostgreSQL`
+- servidor: `postgres`
+- usuario: `developer`
+- password: `developer`
+- base: `advanced_databases`
+
+Si estas fuera del devcontainer y necesitas levantar o resetear el stack:
+
+```bash
+./scripts/session.sh up
+./scripts/session.sh reset
+```
+
+PowerShell en Windows:
+
+```powershell
+.\scripts\session.ps1 up
+.\scripts\session.ps1 reset
 ```
 
 ## Que editar
@@ -60,3 +76,4 @@ make test
 - No uses otro stack para cada actividad.
 - No publiques notas privadas del instructor ni expected privado.
 - Si el script no corre dentro del Docker, la parte de resultados vale `0/4`.
+- En Windows, el flujo recomendado es VS Code + devcontainer + terminal integrada.

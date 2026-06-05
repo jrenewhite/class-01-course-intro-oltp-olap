@@ -30,27 +30,86 @@ La sesion se apoya en:
 
 ## Flujo de trabajo recomendado
 
-1. Levanta el entorno con `make up`.
-2. Recarga el dataset con `make reset` o `make seed`.
-3. Sigue `demo/walkthrough.md`.
-4. Resuelve `activities/class-activity-01/submission.sql`.
-5. Resuelve `activities/class-activity-02/submission.sql`.
-6. Resuelve `activities/home-activity/submission.sql`.
-7. Revisa tu evidencia en `REPORT.md`.
-8. Valida con `make test` o `./scripts/run-all.sh`.
+1. Si estas fuera del devcontainer, levanta el entorno con `./scripts/session.sh up` o `.\scripts\session.ps1 up`.
+2. Si ya estas dentro del devcontainer, no necesitas `up`: el stack ya deberia estar arriba.
+3. Revisa los datos de conexion con `connection-info` si acabas de abrir terminal o si limpiaste la pantalla.
+4. Sigue `demo/walkthrough.md`.
+5. Resuelve `activities/class-activity-01/submission.sql`.
+6. Resuelve `activities/class-activity-02/submission.sql`.
+7. Resuelve `activities/home-activity/submission.sql`.
+8. Revisa tu evidencia en `REPORT.md`.
+9. Valida con `check class-activity-01`, `check class-activity-02`, `check home-activity` o `check all`.
 
-## Comandos utiles
+## Si estas en Windows
+
+La forma mas sencilla es trabajar desde VS Code con el devcontainer abierto.
+
+### Requisitos
+
+- Docker Desktop instalado y activo
+- VS Code instalado
+- Extensión `Dev Containers`
+
+### Flujo recomendado
+
+1. Abre este repositorio en VS Code.
+2. Ejecuta `Dev Containers: Reopen in Container`.
+3. Espera a que termine de levantar `postgres` y `workspace`.
+4. Abre una terminal integrada dentro del contenedor.
+5. Usa las extensiones instaladas automaticamente del devcontainer:
+   - PostgreSQL
+   - Rainbow CSV
+   - PowerShell
+   - Markdown All in One
+   - Docker
+6. Ejecuta los comandos del repo desde ahi.
+7. Si la extension de PostgreSQL falla, abre `http://localhost:8080` en tu navegador y usa Adminer como cliente web.
+
+### Importante
+
+- No corras las actividades desde una terminal de Windows fuera del contenedor.
+- Dentro del devcontainer, todo el stack ya esta listo para usar.
+- Si ves el prompt dentro del contenedor, ya estas en el lugar correcto.
+- Cada terminal nueva debe mostrar automaticamente los datos de conexion.
+- Si limpiaste la pantalla, puedes volver a verlos con `connection-info`.
+- Si la extension JDBC o PostgreSQL no conecta, usa el cliente web en `http://localhost:8080`.
+
+## Comandos utiles dentro del devcontainer
 
 ```bash
-make up
-make reset
-make seed
-make psql
-make test
+connection-info
+check class-activity-01
+check class-activity-02
+check home-activity
+check all
+```
+
+## Comandos utiles fuera del devcontainer
+
+```bash
+./scripts/session.sh up
+./scripts/session.sh reset
+./scripts/session.sh seed
+./scripts/session.sh psql
+./scripts/session.sh test
 ./scripts/run-activity.sh class-activity-01
 ./scripts/run-activity.sh class-activity-02
 ./scripts/run-activity.sh home-activity
 ./scripts/run-all.sh
+```
+
+PowerShell en Windows:
+
+```powershell
+.\scripts\session.ps1 up
+.\scripts\session.ps1 reset
+.\scripts\session.ps1 seed
+.\scripts\session.ps1 psql
+.\scripts\session.ps1 test
+.\scripts\run-activity.ps1 class-activity-01
+.\scripts\run-activity.ps1 class-activity-02
+.\scripts\run-activity.ps1 home-activity
+.\scripts\run-all.ps1
 ```
 
 ## Acceso al entorno
@@ -61,69 +120,66 @@ La configuracion usa PostgreSQL con:
 - password: `developer`
 - base de datos: `advanced_databases`
 
-Con `make psql` entras al contenedor y abres la base lista para la sesion.
+Dentro del devcontainer o desde otra terminal del stack:
 
-## Como correr `make`
+- host: `postgres`
+- port: `5432`
 
-Los comandos `make` se ejecutan desde la raiz del repo, por ejemplo:
+Desde Windows o cualquier cliente fuera del contenedor:
 
-```bash
-cd /workspace/session
-make up
-```
+- host: `localhost`
+- port: `5432`
 
-Si ya abriste el devcontainer en VS Code, normalmente ya estas en la raiz del repo y puedes correrlos directo en la terminal integrada.
+Con `./scripts/session.sh psql` o `.\scripts\session.ps1 psql` abres la base lista para la sesion desde fuera del devcontainer.
 
-### Comandos principales
+## Cliente web opcional
 
-- `make up`: levanta los contenedores del entorno
-- `make reset`: reinicia el entorno y recarga la base desde cero
-- `make seed`: vuelve a cargar la semilla del dataset
-- `make psql`: abre una sesion interactiva en PostgreSQL
-- `make test`: corre la validacion completa de las actividades
+Tambien tienes un cliente web en:
 
-### Flujo tipico
+- `http://localhost:8080`
 
-```bash
-make up
-make seed
-make psql
-```
+Si abres Adminer, usa estos datos:
 
-Si ya estabas trabajando y quieres limpiar el entorno antes de volver a probar:
+- sistema: `PostgreSQL`
+- servidor: `postgres`
+- usuario: `developer`
+- password: `developer`
+- base de datos: `advanced_databases`
 
-```bash
-make reset
-make seed
-```
+En el flujo normal de clase, la opcion mas simple es abrir `http://localhost:8080` desde tu navegador y usar:
 
-## Desde el devcontainer
+- sistema: `PostgreSQL`
+- servidor: `postgres`
+- usuario: `developer`
+- password: `developer`
+- base de datos: `advanced_databases`
 
-Este repo incluye configuracion para abrirse como devcontainer desde VS Code.
+## Desde Windows
 
-### Paso recomendado
+La forma mas sencilla es usar VS Code con Docker Desktop y correr los scripts desde PowerShell.
+
+### Flujo recomendado
 
 1. Abre el repositorio en VS Code.
 2. Usa `Dev Containers: Reopen in Container`.
-3. Espera a que el servicio `workspace` levante junto con `postgres`.
-4. Ya dentro del contenedor, corre los comandos habituales:
+3. Trabaja y valida desde la terminal integrada del contenedor con `connection-info` y `check`.
+4. Usa PowerShell en Windows solo si vas a levantar o reiniciar el stack desde fuera del contenedor.
 
-```bash
-make reset
-make seed
-make psql
-```
+### Atajo mental
 
-### Como saber que estas dentro
+- Bash: `./scripts/session.sh up`
+- PowerShell: `.\scripts\session.ps1 up`
 
-- El prompt corre dentro del entorno del curso.
-- `make psql` te conecta a la base `advanced_databases`.
-- `./scripts/run-activity.sh <activity-name>` valida desde el mismo stack.
+### Si estas en el devcontainer
 
-### Si prefieres terminal
+El flujo normal ya no requiere `up`.
+Lo comun es:
 
-Una vez abierto el devcontainer, todo el flujo del repo funciona desde ahi mismo.
-No necesitas abrir otra terminal externa para trabajar las actividades.
+- `connection-info`
+- `check class-activity-01`
+- `check class-activity-02`
+- `check home-activity`
+- `check all`
 
 ## Que editar
 

@@ -2,7 +2,14 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n ${SCRIPT_PATH-} ]]; then
+  script_source="$SCRIPT_PATH"
+elif [[ -n ${BASH_SOURCE[0]-} ]]; then
+  script_source="${BASH_SOURCE[0]}"
+else
+  script_source="$0"
+fi
+SCRIPT_DIR="$(cd "$(dirname "$script_source")" && pwd)"
 DEMO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 "$SCRIPT_DIR/check-prereqs.sh"

@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n ${SCRIPT_PATH-} ]]; then
+  script_source="$SCRIPT_PATH"
+elif [[ -n ${BASH_SOURCE[0]-} ]]; then
+  script_source="${BASH_SOURCE[0]}"
+else
+  script_source="$0"
+fi
+script_dir="$(cd "$(dirname "$script_source")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
 compose_file="$repo_root/demo/docker-compose.yml"
 workspace_repo_root="/workspace/session"
@@ -42,6 +49,10 @@ cleanup() {
   rm -f "$combined_sql"
 }
 trap cleanup EXIT
+
+normalize_file() {
+  tr -d '\r' < "$1"
+}
 
 if [[ ! -d "$activity_dir" ]]; then
   echo "ERROR: no existe la actividad '$activity_name'." >&2
@@ -84,12 +95,12 @@ if [[ "$test_scope" == "private" ]]; then
     exit 1
   fi
 
-  if ! diff -u "$private_expected_csv" "$actual_csv"; then
+  if ! diff -u <(normalize_file "$private_expected_csv") <(normalize_file "$actual_csv"); then
     echo "ERROR: la salida no coincide con el expected privado." >&2
     exit 1
   fi
 elif [[ -f "$public_expected_csv" ]]; then
-  if ! diff -u "$public_expected_csv" "$actual_csv"; then
+  if ! diff -u <(normalize_file "$public_expected_csv") <(normalize_file "$actual_csv"); then
     echo "ERROR: la salida no coincide con el expected publico." >&2
     exit 1
   fi

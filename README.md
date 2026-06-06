@@ -11,7 +11,7 @@ Trabajar una sola historia de datos de ventas y pedidos para distinguir dos tipo
 
 La sesion se apoya en:
 
-- `slides/session.pdf`
+- `slides/01-course-intro-oltp-olap.pdf`
 - `demo/`
 - `activities/`
 - `scripts/`
@@ -19,7 +19,7 @@ La sesion se apoya en:
 
 ## Que incluye este repo
 
-- `slides/session.pdf`: PDF visible para alumnos.
+- `slides/01-course-intro-oltp-olap.pdf`: PDF visible para alumnos.
 - `demo/`: esquema, carga y walkthrough del dataset de la sesion.
 - `activities/class-activity-01/`: lectura operativa puntual.
 - `activities/class-activity-02/`: lectura analitica por categoria.

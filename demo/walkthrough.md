@@ -9,7 +9,7 @@ Usar un solo mini-sistema de ventas y pedidos para mostrar la diferencia entre u
 1. Levanta el entorno con `./scripts/session.sh up` o `.\scripts\session.ps1 up`.
 2. Carga la semilla con `./scripts/session.sh seed` o `.\scripts\session.ps1 seed`.
 3. Abre la base con `./scripts/session.sh psql` o `.\scripts\session.ps1 psql`.
-4. Confirma que `slides/session.pdf` esta disponible para el grupo.
+4. Confirma que `slides/01-course-intro-oltp-olap.pdf` esta disponible para el grupo.
 
 ## 1) Recorre el dataset
 
